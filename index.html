@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Saumya — Developer</title>
+<title>Saumya Chitrakar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
 <style>
@@ -13,9 +13,9 @@
     --bg:        #0d0d0d;
     --bg-card:   #141414;
     --bg-hover:  #1a1a1a;
-    --border:    #222;
-    --text:      #e8e8e8;
-    --muted:     #888;
+    --border:    #2a2a2a;
+    --text:      #f0f0f0;
+    --muted:     #aaa;
     --accent:    #c8f0a0;
     --accent-dim:#8ab870;
     --mono:      'JetBrains Mono', monospace;
@@ -42,7 +42,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 1.25rem 2rem;
-    background: rgba(13,13,13,0.85);
+    background: rgba(13,13,13,0.9);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
   }
@@ -85,7 +85,7 @@
     display: block;
     width: 22px;
     height: 1.5px;
-    background: var(--muted);
+    background: var(--text);
     transition: all 0.3s;
   }
 
@@ -114,7 +114,7 @@
     position: absolute;
     top: 1.5rem; right: 2rem;
     font-size: 1.5rem;
-    color: var(--muted);
+    color: var(--text);
     background: none;
     border: none;
     cursor: pointer;
@@ -222,12 +222,11 @@
 
   .btn-ghost {
     background: transparent;
-    color: var(--muted);
+    color: var(--text);
     border: 1px solid var(--border);
   }
   .btn-ghost:hover {
-    color: var(--text);
-    border-color: #444;
+    border-color: #555;
     background: var(--bg-hover);
   }
 
@@ -265,7 +264,7 @@
   }
 
   .project-card:hover {
-    border-color: #333;
+    border-color: #3a3a3a;
     background: var(--bg-hover);
   }
 
@@ -306,7 +305,7 @@
 
   .icon-link:hover {
     color: var(--text);
-    border-color: #444;
+    border-color: #555;
   }
 
   .icon-link.live {
@@ -319,7 +318,7 @@
 
   .project-desc {
     margin-top: 0.8rem;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     color: var(--muted);
     line-height: 1.65;
   }
@@ -335,7 +334,7 @@
     font-family: var(--mono);
     font-size: 0.68rem;
     color: var(--muted);
-    background: rgba(255,255,255,0.03);
+    background: rgba(255,255,255,0.04);
     border: 1px solid var(--border);
     padding: 0.2rem 0.55rem;
     border-radius: 2px;
@@ -368,13 +367,13 @@
     font-family: var(--mono);
     font-size: 0.72rem;
     color: var(--muted);
-    background: rgba(255,255,255,0.04);
+    background: rgba(255,255,255,0.05);
     padding: 0.15rem 0.4rem;
     border-radius: 2px;
   }
 
   .creds-sep {
-    color: var(--border);
+    color: #444;
     font-size: 0.75rem;
   }
 
@@ -429,10 +428,11 @@
     color: var(--text);
     font-size: 0.9rem;
     transition: all 0.2s;
+    min-width: 0;
   }
 
   .connect-link:hover {
-    border-color: #333;
+    border-color: #3a3a3a;
     background: var(--bg-hover);
     transform: translateX(4px);
   }
@@ -443,19 +443,25 @@
     color: var(--muted);
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    min-width: 80px;
+    min-width: 72px;
+    flex-shrink: 0;
   }
 
   .connect-link .link-value {
     color: var(--text);
     font-size: 0.88rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
   }
 
   .connect-link .link-arrow {
     margin-left: auto;
     color: var(--muted);
     font-size: 0.9rem;
-    transition: transform 0.2s;
+    flex-shrink: 0;
+    transition: transform 0.2s, color 0.2s;
   }
 
   .connect-link:hover .link-arrow {
@@ -469,7 +475,7 @@
     padding: 1.8rem 2rem;
     font-family: var(--mono);
     font-size: 0.72rem;
-    color: #dfdfdf;
+    color: #888;
     border-top: 1px solid var(--border);
   }
 
@@ -500,17 +506,35 @@
 
     section { padding: 5rem 1.25rem; }
     #hero { padding-top: 6rem; }
+    #connect { padding: 4rem 1.25rem 5rem; }
 
     .project-header { flex-direction: column; gap: 0.7rem; }
     .project-links { flex-wrap: wrap; }
 
-    .connect-link { flex-wrap: wrap; gap: 0.4rem; }
+    /* Connect links: stack label above value on mobile */
+    .connect-link {
+      flex-wrap: nowrap;
+      gap: 0.75rem;
+      padding: 0.9rem 1rem;
+    }
+    .connect-link .link-label {
+      min-width: 60px;
+      font-size: 0.68rem;
+    }
+    .connect-link .link-value {
+      font-size: 0.82rem;
+    }
     .connect-link .link-arrow { display: none; }
 
     .hero-actions { gap: 0.75rem; }
     .btn { font-size: 0.75rem; padding: 0.6rem 1.1rem; }
-
     .section-title { font-size: 1.4rem; }
+  }
+
+  @media (max-width: 380px) {
+    .connect-link .link-value {
+      font-size: 0.75rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -547,13 +571,13 @@
 <!-- HERO -->
 <section id="hero">
   <div class="container">
-    <p class="hero-eyebrow fade-in">BCA · Full-Stack Developer · Nepal</p>
+    <p class="hero-eyebrow fade-in">BCA · Developer · Nepal</p>
     <h1 class="hero-name fade-in">
-      Saumya<span class="cursor" aria-hidden="true"></span>
+      Saumya Chitrakar<span class="cursor" aria-hidden="true"></span>
     </h1>
     <p class="hero-tagline fade-in">
-      I build <em>clean, functional web things</em> <br>Currently finishing my BCA degree at Tribhuvan University
-      and looking for my next challenge.
+      I build <em>clean, functional web things.</em><br>
+      Currently finishing my BCA at Tribhuvan University.
     </p>
     <div class="hero-actions fade-in">
       <a class="btn btn-primary" href="#projects">See my work</a>
@@ -568,7 +592,7 @@
 <!-- PROJECTS -->
 <section id="projects">
   <div class="container">
-    <p class="section-label fade-in">Projects</p>
+    <p class="section-label fade-in">Work</p>
     <h2 class="section-title fade-in">Recent Projects</h2>
 
     <div class="projects-grid">
@@ -578,12 +602,8 @@
         <div class="project-header">
           <span class="project-name">QR Ordering System</span>
           <div class="project-links">
-            <a class="icon-link live" href="https://qr-ordering.saumya1.com.np" target="_blank" rel="noopener">
-              ● Live
-            </a>
-            <a class="icon-link" href="https://github.com/sauch0/QR-Ordering-System" target="_blank" rel="noopener">
-              GitHub
-            </a>
+            <a class="icon-link live" href="https://qr-ordering.saumya1.com.np" target="_blank" rel="noopener">● Live</a>
+            <a class="icon-link" href="https://github.com/sauch0/QR-Ordering-System" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
         <p class="project-desc">
@@ -610,14 +630,12 @@
         <div class="project-header">
           <span class="project-name">Shopesp</span>
           <div class="project-links">
-            <a class="icon-link" href="https://github.com/sauch0/shopesp" target="_blank" rel="noopener">
-              GitHub
-            </a>
+            <a class="icon-link" href="https://github.com/sauch0/shopesp" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
         <p class="project-desc">
           A full-stack e-commerce platform with cart management, order tracking,
-          and eSewa payment gateway integration of Nepal's leading digital wallet.
+          and eSewa payment gateway integration — Nepal's leading digital wallet.
           Built end-to-end: storefront, admin panel, and complete payment flow.
         </p>
         <div class="project-tags">
@@ -633,15 +651,13 @@
         <div class="project-header">
           <span class="project-name">Artsly</span>
           <div class="project-links">
-            <a class="icon-link" href="https://github.com/sauch0/artsly" target="_blank" rel="noopener">
-              GitHub
-            </a>
+            <a class="icon-link" href="https://github.com/sauch0/artsly" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
         <p class="project-desc">
-          A C2C marketplace designed for independent artists where artists can list
-          original works, buyers can discover and purchase directly. Focused on
-          a clean browsing experience and straightforward seller onboarding.
+          A C2C marketplace for independent artists — list original works, get discovered,
+          and sell directly to buyers. Focused on a clean browsing experience and
+          straightforward seller onboarding.
         </p>
         <div class="project-tags">
           <span class="tag">React</span>
@@ -656,15 +672,13 @@
         <div class="project-header">
           <span class="project-name">Intelligent Task Prioritizer</span>
           <div class="project-links">
-            <a class="icon-link" href="https://github.com/sauch0/intelligent-task-prioritizer" target="_blank" rel="noopener">
-              GitHub
-            </a>
+            <a class="icon-link" href="https://github.com/sauch0/intelligent-task-prioritizer" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
         <p class="project-desc">
           A productivity tool that scores and ranks tasks by urgency, importance,
-          and deadline proximity. The priority algorithm surfaces what actually
-          needs attention instead of showing a flat list.
+          and deadline proximity — surfacing what actually needs attention
+          instead of showing a flat list.
         </p>
         <div class="project-tags">
           <span class="tag">React</span>
@@ -686,22 +700,20 @@
     <h2 class="section-title fade-in">About Me</h2>
 
     <p class="about-text fade-in">
-      I'm <strong>Saumya</strong>, a final-year BCA student at <strong>Mega National College, Tribhuvan University</strong>
-      in Lalitpur, Nepal. I like building things that work with clean interfaces, solid backends,
+      I'm Saumya</strong>, a final-year BCA student at <strong>Mega National College, Tribhuvan University
+      in Lalitpur, Nepal. I like building things that work, clean interfaces, solid backends,
       and the plumbing that connects them.
     </p>
     <p class="about-text fade-in">
-      My go-to stack is <strong>React</strong> on the frontend paired with either <strong>PHP + MySQL</strong>
-      for traditional backends or <strong>Supabase</strong> when I want something modern and fast to ship.
-      I've also worked with Java, C, and I'm currently picking up <strong>Next.js and Tailwind CSS</strong>
-      to round out the full-stack picture.
+      My go-to stack is React</strong> on the frontend paired with either <strong>PHP + MySQL
+      for traditional backends or Supabase when I want something modern and fast to ship.
+      I've also worked with Java and C across various projects.
     </p>
     <p class="about-text fade-in">
-      I've deployed on <strong>Vercel</strong>, integrated payment gateways like eSewa, and built
-      real-time features for actual users. I participated in the <strong>NCA International Conference</strong>
+      I've deployed on Vercel, integrated payment gateways like eSewa, and built
+      real-time features for actual users. I participated in the NCA International Conference
       and spend my free time exploring AI, cloud computing, and whatever problem lands in front of me.
-      Open to <strong>frontend or full-stack roles and internships</strong>.
-    </p>
+    </p><br>
 
     <div class="skills-row fade-in">
       <span class="tag">React</span>
@@ -715,7 +727,6 @@
       <span class="tag">HTML / CSS</span>
       <span class="tag">Git</span>
       <span class="tag">Linux</span>
-      <span class="tag">Next.js ↗</span>
     </div>
   </div>
 </section>
@@ -753,18 +764,14 @@
 </footer>
 
 <script>
-  // Fade-in on scroll
   const observer = new IntersectionObserver(
     (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
     { threshold: 0.12 }
   );
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-  // Mobile drawer
   function openDrawer()  { document.getElementById('drawer').classList.add('open'); }
   function closeDrawer() { document.getElementById('drawer').classList.remove('open'); }
-
-  // Close drawer on outside click
   document.getElementById('drawer').addEventListener('click', function(e) {
     if (e.target === this) closeDrawer();
   });
