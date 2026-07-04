@@ -179,7 +179,7 @@
     margin-top: 1.4rem;
     font-size: 1.05rem;
     color: var(--muted);
-    max-width: 480px;
+    max-width: 520px;
     line-height: 1.7;
   }
 
@@ -386,20 +386,68 @@
     text-align: justify;
   }
 
-  .about-text strong {
-    color: var(--text);
-    font-weight: 500;
-  }
-
   .about-text + .about-text {
     margin-top: 1.2rem;
   }
 
+  /* ── SKILLS ── */
   .skills-row {
     margin-top: 2rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-section-title {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-top: 2.8rem;
+    margin-bottom: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .education-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+  }
+
+  .edu-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.1rem 1.3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .edu-left {}
+
+  .edu-degree {
+    font-size: 0.92rem;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .edu-school {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  .edu-year {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent-dim);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding-top: 0.15rem;
   }
 
   /* ── CONNECT ── */
@@ -511,7 +559,8 @@
     .project-header { flex-direction: column; gap: 0.7rem; }
     .project-links { flex-wrap: wrap; }
 
-    /* Connect links: stack label above value on mobile */
+    .edu-card { flex-direction: column; gap: 0.3rem; }
+
     .connect-link {
       flex-wrap: nowrap;
       gap: 0.75rem;
@@ -521,9 +570,7 @@
       min-width: 60px;
       font-size: 0.68rem;
     }
-    .connect-link .link-value {
-      font-size: 0.82rem;
-    }
+    .connect-link .link-value { font-size: 0.82rem; }
     .connect-link .link-arrow { display: none; }
 
     .hero-actions { gap: 0.75rem; }
@@ -532,9 +579,7 @@
   }
 
   @media (max-width: 380px) {
-    .connect-link .link-value {
-      font-size: 0.75rem;
-    }
+    .connect-link .link-value { font-size: 0.75rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -571,17 +616,18 @@
 <!-- HERO -->
 <section id="hero">
   <div class="container">
-    <p class="hero-eyebrow fade-in">BCA · Developer · Nepal</p>
+    <p class="hero-eyebrow fade-in">BCA · Nepal</p>
     <h1 class="hero-name fade-in">
       Saumya Chitrakar<span class="cursor" aria-hidden="true"></span>
     </h1>
     <p class="hero-tagline fade-in">
-      I build <em>clean, functional web things.</em><br>
-      Currently finishing my BCA at Tribhuvan University.
+      I like building things that work, and figuring out <em>why</em> when they don't.
+      From web applications to systems thinking, I'm drawn to problems that need both
+      structure and creativity to solve.
     </p>
     <div class="hero-actions fade-in">
       <a class="btn btn-primary" href="#projects">See my work</a>
-      <a class="btn btn-ghost" href="./resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
+      <a class="btn btn-ghost" href="./resume.pdf" target="_blank" rel="noopener">Resume/CV ↗</a>
       <a class="btn btn-ghost" href="https://github.com/sauch0" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
@@ -607,9 +653,10 @@
           </div>
         </div>
         <p class="project-desc">
-          A restaurant QR-based ordering platform where customers scan a table QR code,
-          browse the menu, and place orders directly from their phone. Staff manage
-          incoming orders in real time through a dedicated dashboard.
+          A restaurant QR-based ordering platform, customers scan a table QR code, browse
+          the menu, and place orders from their phone. Staff manage incoming orders in real
+          time through a dedicated dashboard. Designed around real workflow needs: minimal
+          friction for diners, clear status visibility for staff.
         </p>
         <div class="project-tags">
           <span class="tag">React</span>
@@ -634,9 +681,9 @@
           </div>
         </div>
         <p class="project-desc">
-          A full-stack e-commerce platform with cart management, order tracking,
-          and eSewa payment gateway integration — Nepal's leading digital wallet.
-          Built end-to-end: storefront, admin panel, and complete payment flow.
+          A full-stack e-commerce platform with cart management, order tracking, and eSewa
+          payment gateway integration, Nepal's leading digital wallet. Scoped and built
+          end-to-end: storefront, admin panel, and complete payment flow.
         </p>
         <div class="project-tags">
           <span class="tag">React</span>
@@ -655,7 +702,7 @@
           </div>
         </div>
         <p class="project-desc">
-          A C2C marketplace for independent artists — list original works, get discovered,
+          A C2C marketplace for independent artists, list original works, get discovered,
           and sell directly to buyers. Focused on a clean browsing experience and
           straightforward seller onboarding.
         </p>
@@ -676,9 +723,9 @@
           </div>
         </div>
         <p class="project-desc">
-          A productivity tool that scores and ranks tasks by urgency, importance,
-          and deadline proximity — surfacing what actually needs attention
-          instead of showing a flat list.
+          A productivity tool that scores and ranks tasks by urgency, importance, and
+          deadline proximity, surfacing what actually needs attention instead of a flat list.
+          Built around the idea that prioritisation should be a system, not a feeling.
         </p>
         <div class="project-tags">
           <span class="tag">React</span>
@@ -700,20 +747,24 @@
     <h2 class="section-title fade-in">About Me</h2>
 
     <p class="about-text fade-in">
-      I'm Saumya</strong>, a final-year BCA student at <strong>Mega National College, Tribhuvan University
-      in Lalitpur, Nepal. I like building things that work, clean interfaces, solid backends,
-      and the plumbing that connects them.
+      I'm Saumya, a final-year BCA student at Mega National College, Tribhuvan University
+      in Lalitpur, Nepal. I've spent the last few years building web applications from the
+      ground up, handling everything from database design to user-facing interfaces —
+      which has given me a practical understanding of how systems are planned, built, tested,
+      and maintained.
     </p>
     <p class="about-text fade-in">
-      My go-to stack is React</strong> on the frontend paired with either <strong>PHP + MySQL
-      for traditional backends or Supabase when I want something modern and fast to ship.
-      I've also worked with Java and C across various projects.
+      That hands-on exposure has shaped how I think about problems generally: breaking down
+      requirements, spotting edge cases early, coordinating moving parts, and communicating
+      clearly across different stages of a project. I'm comfortable working across technical
+      and non-technical contexts, and I adapt quickly to new tools and environments.
     </p>
     <p class="about-text fade-in">
-      I've deployed on Vercel, integrated payment gateways like eSewa, and built
-      real-time features for actual users. I participated in the NCA International Conference
-      and spend my free time exploring AI, cloud computing, and whatever problem lands in front of me.
-    </p><br>
+      Outside of coursework and projects, I've participated in the NCA International
+      Conference and explored areas like AI, cloud computing, and quality systems. I'm
+      looking for opportunities where I can contribute meaningfully, whether that's in
+      technology, operations, or wherever the work is interesting.
+    </p>
 
     <div class="skills-row fade-in">
       <span class="tag">React</span>
@@ -728,6 +779,25 @@
       <span class="tag">Git</span>
       <span class="tag">Linux</span>
     </div>
+
+    <h3 class="edu-section-title fade-in">Education</h3>
+    <div class="education-list">
+      <div class="edu-card fade-in">
+        <div class="edu-left">
+          <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+          <div class="edu-school">Mega National College, Tribhuvan University — Lalitpur</div>
+        </div>
+        <div class="edu-year">2022 — Present</div>
+      </div>
+      <div class="edu-card fade-in">
+        <div class="edu-left">
+          <div class="edu-degree">+2 Management with Computer Science</div>
+          <div class="edu-school">Bluebird Higher Secondary School — Kathmandu</div>
+        </div>
+        <div class="edu-year">2020 — 2022</div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -752,8 +822,8 @@
       </a>
       <a class="connect-link" href="./resume.pdf" target="_blank" rel="noopener">
         <span class="link-label">Resume</span>
-        <span class="link-value">Download CV / Resume</span>
-        <span class="link-arrow">↓</span>
+        <span class="link-value">View CV / Resume</span>
+        <span class="link-arrow">→</span>
       </a>
     </div>
   </div>
